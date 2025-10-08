@@ -1,0 +1,50 @@
+# Laravel defaults
+/vendor/
+node_modules/
+.env
+.env.*
+/storage/*.key
+/storage/logs
+/storage/framework
+/storage/pail
+/public/storage
+/public/hot
+/public/build
+
+# OS-specific
+Thumbs.db
+.DS_Store
+
+# IDE and tool folders
+/.idea/
+/.vscode/
+/.phpunit.cache/
+/.fleet/
+/.zed/
+/nova/
+/phpactor.json
+/phpunit.result.cache
+/auth.json
+
+# Local dev tools
+Homestead.json
+Homestead.yaml
+
+# Backup and archive files
+*.zip
+*.rar
+*.7z
+*.bak
+*.old
+*.log
+*.tmp
+
+# Temporary data
+*.sqlite
+*.sql
+*.csv
+*.xlsx
+*.docx
+
+# Miscellaneous
+/public/report_*.docx

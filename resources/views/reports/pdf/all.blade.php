@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ $title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            line-height: 1.6;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            color: #1e40af;
+            margin: 0;
+            font-size: 24px;
+        }
+        .header p {
+            color: #6b7280;
+            margin: 5px 0 0 0;
+            font-size: 14px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            color: #1e40af;
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid #d1d5db;
+            padding: 8px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #f3f4f6;
+            font-weight: bold;
+            color: #374151;
+        }
+        tr:nth-child(even) {
+            background-color: #f9fafb;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .text-right {
+            text-align: right;
+        }
+        .percentage {
+            font-weight: bold;
+        }
+        .percentage.high {
+            color: #059669;
+        }
+        .percentage.medium {
+            color: #d97706;
+        }
+        .percentage.low {
+            color: #dc2626;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 12px;
+            color: #6b7280;
+            border-top: 1px solid #e5e7eb;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>{{ $title }}</h1>
+        <p>{{ $date_range }}</p>
+        <p>Generated on {{ date('d M Y, H:i') }}</p>
+    </div>
+
+    @if(isset($department_stats) && count($department_stats) > 0)
+    <div class="section">
+        <h2>Department-wise Attendance Statistics</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Department</th>
+                    <th class="text-center">Total Students</th>
+                    <th class="text-center">Total Records</th>
+                    <th class="text-center">Present Count</th>
+                    <th class="text-center">Attendance Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($department_stats as $stat)
+                <tr>
+                    <td>{{ $stat->department }}</td>
+                    <td class="text-center">{{ $stat->total_students }}</td>
+                    <td class="text-center">{{ $stat->total_records }}</td>
+                    <td class="text-center">{{ $stat->present_count }}</td>
+                    <td class="text-center">
+                        <span class="percentage {{ $stat->percentage >= 80 ? 'high' : ($stat->percentage >= 60 ? 'medium' : 'low') }}">
+                            {{ $stat->percentage }}%
+                        </span>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+    @endif
+
+    @if(isset($year_stats) && count($year_stats) > 0)
+    <div class="section">
+        <h2>Year-wise Attendance Statistics</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Year</th>
+                    <th class="text-center">Total Students</th>
+                    <th class="text-center">Total Records</th>
+                    <th class="text-center">Present Count</th>
+                    <th class="text-center">Attendance Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($year_stats as $stat)
+                <tr>
+                    <td>{{ $stat->year }}</td>
+                    <td class="text-center">{{ $stat->total_students }}</td>
+                    <td class="text-center">{{ $stat->total_records }}</td>
+                    <td class="text-center">{{ $stat->present_count }}</td>
+                    <td class="text-center">
+                        <span class="percentage {{ $stat->percentage >= 80 ? 'high' : ($stat->percentage >= 60 ? 'medium' : 'low') }}">
+                            {{ $stat->percentage }}%
+                        </span>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+    @endif
+
+    <div class="footer">
+        <p>This report was automatically generated by the Attendance Management System</p>
+    </div>
+</body>
+</html>
